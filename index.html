@@ -42,13 +42,18 @@
 
   <div id="desktop" class="hidden">
     <input id="sub" readonly>
-    <button class="btn" id="copy" type="button">Скопировать</button>
+    <button class="btn" id="copy" type="button">Скопировать адрес</button>
+    <p class="note" style="margin-bottom:10px">Если приложение ещё не установлено:</p>
+    <a class="app" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank" rel="noopener"><img src="icons/happ.png" alt="">Happ (Windows / macOS)</a>
+    <a class="app" href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener"><img src="icons/v2raytun.png" alt="">v2rayN (Windows / macOS)</a>
+    <p class="note">В приложении нажмите «+» → «Импорт из буфера обмена» (или вставьте URL подписки).</p>
   </div>
 </main>
 <script>
 (function () {
-  // Link format: https://<host>/#<subId>[/v2raytun|/happ|/karing|/auto (iOS: V2RayTun only)] — the fragment never reaches any server.
+  // Link format: https://<host>/#<subId>[/v2raytun|/happ|/karing|/auto|/json] — the fragment never reaches any server.
   var SUB_BASE = 'https://panel.albertjane.ru:2096/sub/';
+  var JSON_BASE = 'https://panel.albertjane.ru:2096/json/';
   var SUB_NAME = 'Germany-Alb'; // profile name for Karing, same as the panel's subTitle
   var APPS = ['v2raytun', 'happ'];
   var PKG = { v2raytun: 'com.v2raytun.android', happ: 'com.happproxy' };
@@ -64,7 +69,7 @@
     return;
   }
 
-  var subUrl = SUB_BASE + subId;
+  var subUrl = (mode === 'json' ? JSON_BASE : SUB_BASE) + subId;
   var ua = navigator.userAgent;
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
